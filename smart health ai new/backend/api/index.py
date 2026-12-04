@@ -7,10 +7,10 @@ from app.main import app
 @app.middleware("http")
 async def strip_prefix(request, call_next):
     path = request.scope["path"]
-    for prefix in ["/api/index.py", "/api"]:
-        if path.startswith(prefix):
-            new_path = path[len(prefix):] or "/"
-            request.scope["path"] = new_path
-            request.scope["raw_path"] = new_path.encode()
-            break
+    prefix = "/api/index.py"
+    if path.startswith(prefix):
+        new_path = path[len(prefix):] or "/"
+        request.scope["path"] = new_path
+        request.scope["raw_path"] = new_path.encode()
+    request.scope["root_path"] = ""
     return await call_next(request)
