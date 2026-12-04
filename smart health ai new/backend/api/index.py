@@ -4,6 +4,14 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from app.main import app
 
+@app.get("/healthz")
+def healthz_direct():
+    return {"status": "ok", "from": "index"}
+
+@app.get("/api/v1/healthz")
+def healthz_v1_direct():
+    return {"status": "ok", "from": "index-v1"}
+
 @app.middleware("http")
 async def strip_prefix(request, call_next):
     path = request.scope["path"]
