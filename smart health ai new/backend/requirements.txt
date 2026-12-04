@@ -9,7 +9,7 @@
 # bcrypt 5.x (its backend detector raises ValueError for the 72-byte probe), so
 # passlib is intentionally absent.
 
-fastapi==0.162.0
+fastapi==0.115.6
 httpx==0.28.1
 uvicorn==0.54.0
 pydantic==2.14.2
